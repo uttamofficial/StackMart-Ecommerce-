@@ -1,216 +1,130 @@
-# Stackmart - eCommerce Platform Project
+# StackMart eCommerce Platform
 
-Welcome to the eCommerce Platform Project built using the MERN (MongoDB, Express.js, React, Node.js) Stack. This project provides a robust and full-featured online shopping platform with various functionalities to enhance the user experience.
-
-**Live App Demo** : [https://stackmart.onrender.com/](https://stackmart.onrender.com/)</br>
-Note: Please be aware that Render's free tier will automatically shut down after 15 minutes of inactivity. Consequently, the first request after reactivation may experience a delay, but subsequent requests will be faster.
+A full-featured eCommerce platform built with the MERN stack (MongoDB, Express, React, Node.js) and enhanced with modern authentication via Clerk.
 
 ## Features
 
-- **Full-Featured Shopping Cart**: Seamless shopping cart functionality for users to add, remove, and manage products.
-- **Product Reviews and Ratings**: Users can leave reviews and provide ratings for products.
-- **Top Products Carousel**: Display a carousel of top-rated or featured products.
-- **Product Pagination**: Navigate through products efficiently with pagination.
-- **Product Search Feature**: Easily search for products based on keywords.
-- **User Profile with Orders**: Users can create profiles and track their order history.
-- **Admin Dashboard**: Comprehensive dashboard for administrators to manage admins, products, users, and orders.
-- **Admin Admin Management**: Manage admin accounts.
-- **Admin Product Management**: Add, edit, and delete products from the platform.
-- **Admin User Management**: Manage user accounts.
-- **Admin Order Details Page**: Access detailed information about each order.
-- **Mark Orders as Delivered Option**: Ability to update order status to "delivered."
-- **Checkout Process**: Seamless checkout with options for shipping and payment methods.
-- **Payment Gateway Ready**: Structure ready for integration with Stripe, PayPal, or other payment gateways.
-- **Database Seeder**: Easily populate the database with sample products and users.
+- Full featured shopping cart
+- Product reviews and ratings
+- Product search and filtering
+- User profile with orders
+- Admin product, user, and order management
+- Checkout process with shipping and payment
+- PayPal / Stripe integration
+- Database seeding (products & users)
 
-## Getting Started
+## Environment Setup
 
-### Prerequisites
+Before running this application, you need to set up environment variables. The project uses separate `.env` files for backend and frontend:
 
-1. Fork the repository to your GitHub account.
-2. Clone the forked repository to your local machine
+### Root Directory `.env`
 
-```bash
-git clone https://github.com/your-username/MERN-eCommerce.git
 ```
+# MongoDB Configuration
+MONGO_URI=mongodb://localhost:27017/ecommerce-store
 
-```bash
-cd MERN-eCommerce
-```
+# Security settings
+JWT_SECRET=your_jwt_secret_here
 
-3. Create a MongoDB database and obtain your MongoDB URI from [MongoDB Atlas](https://www.mongodb.com/cloud/atlas).
-4. Set up your preferred payment gateway (Stripe, PayPal, etc.) and obtain the required API keys.
-5. Create a Brevo account and generate a new SMTP Key from [Brevo](https://www.brevo.com/)
-
-### Env Variables
-
-1. Rename the `.env.example` file to `.env` and add the following environment variables:
-
-```dotenv
-NODE_ENV=development
-PORT=5000
-JWT_SECRET=ADD_YOUR_JWT_SECRET_HERE
-MONGO_URI=ADD_YOUR_MONGO_URI_HERE
-# PAYMENT_GATEWAY_KEY_ID=your_payment_gateway_key
-# PAYMENT_GATEWAY_SECRET=your_payment_gateway_secret
-PAGINATION_MAX_LIMIT=12 # This will show 12 products per page; you can change it.
-EMAIL_HOST=smtp-relay.brevo.com
+# Email Configuration
+EMAIL_HOST=smtp.example.com
 EMAIL_PORT=587
-EMAIL_USER=ADD_YOUR_BREVO_LOGIN
-EMAIL_PASS=ADD_YOUR_BREVO_PASSWORD
-EMAIL_FROM=ADD_YOUR_BREVO_LOGIN
+EMAIL_USER=your_email@example.com
+EMAIL_PASS=your_password
+EMAIL_FROM="Your Name <your_email@example.com>"
+
+# Node environment
+NODE_ENV=development
+
+# Cloudinary Configuration
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+
+# Stripe Payment Gateway
+STRIPE_PUBLISHABLE_KEY=your_stripe_publishable_key
+STRIPE_SECRET_KEY=your_stripe_secret_key
+STRIPE_WEBHOOK_SECRET=your_webhook_secret
+
+# Clerk Authentication
+REACT_APP_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
+CLERK_SECRET_KEY=your_clerk_secret_key
 ```
 
-### Install Dependencies
+### Frontend `.env`
 
-Run the following commands to install dependencies for both the frontend and backend:
+```
+# Clerk Configuration for Create React App
+REACT_APP_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
 
-```bash
-npm install
-cd frontend
-npm install
+# Stripe Configuration
+REACT_APP_STRIPE_PUBLISHABLE_KEY=your_stripe_publishable_key
 ```
 
-### Run
+## Installation
 
-To run both the frontend and backend concurrently, use:
-
-```bash
-npm run dev
-```
-
-To run only the backend:
-
-```bash
-npm run server
-```
-
-## Build & Deploy
-
-To create a production build for the frontend:
-
-```bash
-cd frontend
-npm run build
-```
-
-## Hero Background Image
-
-The application uses a hero section with a background image. Multiple fallback mechanisms have been implemented to ensure the hero section always displays properly:
-
-1. **Primary Image**: The application first attempts to load `/images/hero-bg.jpg` from the public directory.
-2. **SVG Fallback**: If the primary image fails to load, it falls back to `/images/hero-bg.svg`.
-3. **Data URI Fallback**: A data URI version of the background is embedded in the JavaScript for ultimate fallback.
-4. **CSS Gradient Fallback**: If all image options fail, a CSS gradient is used as the final fallback.
-
-### Generating a Custom Hero Image
-
-To create a custom hero background image:
-
-1. Navigate to `/images/generate-hero-bg.html` in your browser
-2. Use the interactive generator to customize your hero background
-3. Download the generated image and save it as `hero-bg.jpg` in the `/public/images/` folder
-
-This ensures your hero section always looks professional, even in environments where image loading might be restricted.
-
-## Seed Database
-
-Use the following commands to seed the database with sample users and products, or destroy all data:
-
-```bash
-# Import data
-npm run data:import
-
-# Destroy data
-npm run data:destroy
-```
-
-## Sample User Logins
-
-- **Live Admin Dashboard Login:**: [https://stackmart.onrender.com/admin/login](https://stackmart.onrender.com/admin/login)
-
-  - Email: admin@admin.com
-  - Password: admin123
-
-- **Live Customer Logins:**: [https://stackmart.onrender.com/login](https://stackmart.onrender.com/login)
-  - John Doe
-    - Email: john@email.com
-    - Password: john123
-  - Alice Smith
-    - Email: alice@email.com
-    - Password: alice123
-
-Feel free to explore and customize this eCommerce platform for your specific needs. Happy coding🤩!
-
-# Contributing to the eCommerce Platform Project
-
-We welcome and appreciate contributions from the community to enhance and improve the eCommerce Platform Project. Whether you're a developer, designer, tester, or someone with valuable feedback, your input is valuable. Here's how you can contribute:
-
-## Getting Started
-
-1. Fork the repository to your GitHub account.
-
-2. Clone the forked repository to your local machine:
-
+1. Clone the repository
    ```bash
-   git clone https://github.com/your-username/MERN-eCommerce.git
+   git clone https://github.com/your-username/StackMart-Ecommerce-.git
+   cd StackMart-Ecommerce-
    ```
 
-3. Navigate to the project directory:
-
+2. Install dependencies (root, backend, frontend)
    ```bash
-   cd MERN-eCommerce
+   npm install
+   cd frontend
+   npm install
+   cd ..
    ```
 
-4. Create a new branch for your contributions:
+3. Set up environment variables
+   - Copy `.env.example` to `.env` and update with your values
+   - Copy `frontend/.env.example` to `frontend/.env` and update with your values
 
+4. Seed the database
    ```bash
-   git checkout -b feature/your-feature-name
-   git checkout -b issues/your-issue-name
+   npm run data:import
    ```
 
-## Making Changes
-
-1. Implement your changes and improvements.
-
-2. Ensure that your changes adhere to the project's coding style and conventions.
-
-3. Test your changes thoroughly to avoid introducing bugs.
-
-4. Update the project documentation if necessary.
-
-## Committing Changes
-
-1. Commit your changes with a descriptive commit message:
-
+5. Run the application
    ```bash
-   git add .
-   git commit -m "Add your descriptive commit message here"
+   # Run backend only
+   npm run server
+   
+   # Run frontend only
+   npm run client
+   
+   # Run both
+   npm run dev
    ```
 
-2. Push your changes to your forked repository:
+## Usage
 
-   ```bash
-   git push origin feature/your-feature-name
-   git push origin issues/your-issue-name
-   ```
+### Customer Features
+- Browse products, add to cart, and checkout
+- Create an account and login
+- View order history and profile
+- Leave product reviews
 
-## Creating a Pull Request (PR)
+### Admin Features
+- Manage products (add, update, delete)
+- Manage users
+- View and update order status
+- Access sales data and dashboard
 
-1. Visit your forked repository on GitHub.
+## Security Notes
 
-2. Switch to the branch containing your changes.
+- This project uses environment variables for sensitive data
+- Never commit your actual `.env` files to version control
+- Use the provided `.env.example` files as templates
 
-3. Click on the "New Pull Request" button.
+## License
 
-4. Provide a clear title and description for your pull request, explaining the purpose and scope of your changes.
+This project is licensed under the MIT License.
 
-5. Submit the pull request.
+## Acknowledgments
 
-## Code Review
-
-Your contribution will be reviewed by the project maintainers. Be prepared to address any feedback or suggestions to ensure the quality and compatibility of your changes.
-
-## Thank You!
-
-Thank you for considering contributing to the eCommerce Platform Project. Your efforts help make this project better for everyone. If you have any questions or need assistance, feel free to reach out through the issue tracker or discussions. Happy coding🤩!
+- Design inspired by various modern eCommerce platforms
+- Leverages the MERN stack with additional technologies
+- Includes Clerk for modern authentication
+- Stripe for payment processing
