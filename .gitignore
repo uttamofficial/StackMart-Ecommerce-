@@ -1,0 +1,64 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+node_modules/
+node_modules/*
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# production
+/build
+/frontend/build
+/dist
+
+# Environment files - comprehensive pattern for both root and subdirectories
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+**/.env
+**/.env.*
+
+# Specifically exclude all environment files in subdirectories
+frontend/.env*
+backend/.env*
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs
+*.log
+
+# Editor and OS specific files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.history/
+
+# Misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+Thumbs.db
+.directory
+*.tgz
+.npm
+.eslintcache
